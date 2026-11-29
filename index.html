@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clips educativos — Oasis Psique</title>
+<title>Mindbloom — Clips educativos · Oasis Psique</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
@@ -69,12 +69,12 @@
 </head>
 <body>
 <header>
-  <!-- Clips educativos · Oasis Psique — versión educativa de la Clips educativos -->
+  <!-- Mindbloom · Oasis Psique — versión educativa de la Fábrica de Videos -->
   <div style="padding:22px 16px 18px;">
     <img src="albatros.png" alt="El albatros de Oasis Psique" style="width:92px;height:auto;">
     <p style="margin:8px 0 0;font-size:12px;font-weight:700;letter-spacing:.24em;color:#e8cf7a;">OASIS PSIQUE</p>
-    <h1 style="margin:2px 0 0;font-size:34px;">Clips educativos</h1>
-    <p style="margin:5px 0 0;">Crea videos cortos para aprender y enseñar.</p>
+    <h1 style="margin:2px 0 0;font-size:34px;">Mindbloom</h1>
+    <p style="margin:5px 0 0;">Clips educativos para aprender y enseñar.</p>
   </div>
 </header>
 <main>
@@ -115,7 +115,7 @@
 
       <label for="prompt-rapido">Describe tu video en una frase…</label>
       <textarea id="prompt-rapido" placeholder="Ej.: Un video sobre el ciclo del agua explicado con dibujos para niños de primaria: la lluvia, los ríos, el mar y las nubes"></textarea>
-      <p class="nota">Todo es automático: Clips educativos escribe el guion, dibuja, narra con la <b>voz gratuita</b> y pone la música. Clips de 1 minuto, listos para tu clase.</p>
+      <p class="nota">Todo es automático: Mindbloom escribe el guion, dibuja, narra con la <b>voz gratuita</b> y pone la música. Tú eliges la duración: 1, 2 o 3 minutos.</p>
       <style>
   #chips-estilo{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
   #chips-estilo button{border:1.5px solid var(--morado);background:#fff;color:var(--morado);border-radius:999px;padding:6px 11px;font-size:13px;cursor:pointer;font-family:inherit}
@@ -123,6 +123,12 @@
   </style>
   <label>Estilo del video</label>
   <div id="chips-estilo"></div>
+  <label for="duracion-rapido">Duración del clip</label>
+  <select id="duracion-rapido">
+    <option value="60" selected>1 minuto</option>
+    <option value="120">2 minutos</option>
+    <option value="180">3 minutos</option>
+  </select>
   <button class="boton" id="btn-rapido">🎬 Crear mi clip</button>
       <p class="estado" id="estado-rapido"></p>
       <div id="progreso-rapido" class="oculto">
@@ -167,6 +173,8 @@
           <label for="duracion">Duración</label>
           <select id="duracion">
             <option value="60" selected>1 minuto</option>
+            <option value="120">2 minutos</option>
+            <option value="180">3 minutos</option>
           </select>
         </div>
       </div>
@@ -250,7 +258,7 @@
 <script>
 "use strict";
 /* =====================================================================
-   Clips educativos · Oasis Psique — app web 100% en el navegador.
+   Mindbloom · Oasis Psique — app web 100% en el navegador.
    Pantalla de clave (Gemini, solo localStorage) -> formulario ->
    IA genera el spec -> editor de escenas -> vista previa con voz ->
    exportación a WebM/MP4 con música (sin voz: el navegador no puede
@@ -5129,6 +5137,11 @@ const PROMPT_EXTRA = "\n\nAMPLIACIÓN DE LA LIBRERÍA (también válidos; úsalo
 const PROMPT_PALITOS = "Estilo: PALITOS — monigotes de palitos blancos sobre fondo negro, como los videos de explicación rápida. Este estilo tiene sus propios recursos; no uses nada de otros estilos.\nDevuelve SOLO un JSON con esta forma: {\"titulo\": \"...\", \"estilo\": \"palitos\", \"musica\": true, \"escenas\": [{\"rotulo\": \"TÍTULO CORTO\", \"narracion\": \"...\", \"escenario\": \"campo_pal\", \"elementos\": [{\"tipo\": \"personaje\", \"personaje\": \"maestro\", \"x\": 360, \"y\": 1080, \"escala\": 1, \"pose\": \"pie\", \"expresion\": \"contento\"}]}]}\nREGLAS: cada narración cuenta algo nuevo y concreto del tema, en frases completas (de 6 a 10 segundos al leerse). Lienzo 720x1280: personajes con y=1080 y x entre 120 y 600. Poses: pie, saludando, senalando, sentado, saltando, corriendo, bailando, pensando, celebrando, leyendo, caminando (para caminar agrega \"camina\": {\"de_x\": 120, \"a_x\": 600}). Expresiones: contento, preocupado, sorprendido, pensando.\nESCENARIOS (líneas blancas sobre negro): negro, campo_pal, calle_pal, cuarto_pal, playa_pal, espacio_pal, bosque_pal, escuela_pal.\nPERSONAJES: hombre, mujer, maestro, maestra, nino, nina, anciano, robot, fantasma, pirata_pal.\nOBJETOS (iconos de línea): {\"tipo\": \"objeto\", \"nombre\": \"foco\", \"x\": 360, \"y\": 500, \"escala\": 1} — nombres: foco, libro, pelota, corazon, estrella, luna, sol, flecha, casa, arbol, flor, pez, pajaro, nota, llave, regalo, trofeo, pregunta, reloj.\nUsa de 4 a 7 escenas. Sin emojis en los textos.";
 const PROMPT_LETRAS = "Estilo: LETRAS — SIN muñecos ni dibujos: solo tipografía grande animada, con transiciones entre escenas. Este estilo tiene sus propios recursos; no uses nada de otros estilos.\nDevuelve SOLO un JSON con esta forma: {\"titulo\": \"...\", \"estilo\": \"letras\", \"musica\": true, \"escenas\": [{\"narracion\": \"...\", \"texto\": \"Frase corta en pantalla\", \"clave\": \"palabra\", \"efecto\": \"tecleo\", \"fondo\": \"negro\"}]}\nREGLAS: la narración cuenta el tema con hechos concretos, en frases completas (de 6 a 10 segundos al leerse). El campo \"texto\" es lo que se VE en pantalla: una frase corta e impactante de 2 a 6 palabras que resume la idea de esa narración. \"clave\" es UNA palabra que aparece tal cual dentro del texto y se pinta en amarillo. Efectos: tecleo (se escribe letra a letra), zoom, barrido, olas, rebote, brillo, neon (resplandor de neón que cambia de color), glitch (copias roja y cian que se desplazan), cascada (las letras caen de arriba), giro (las letras entran girando), desvanecer. Además cada escena lleva \"transicion\": \"fundido\", \"barrido\", \"zoom\" o \"glitch\", y debe variar entre escenas. Fondos: negro, morado, azul, rojo, verde, atardecer. Varía efectos y fondos entre escenas. Usa de 4 a 7 escenas. Nada de personajes, objetos ni escenarios.";
 const PROMPT_CYBER = "Estilo: CYBERPUNK — ciudad neón oscura, personajes con visores y brillos de neón. Este estilo tiene sus propios recursos; no uses nada de otros estilos.\nDevuelve SOLO un JSON con esta forma: {\"titulo\": \"...\", \"estilo\": \"cyberpunk\", \"musica\": true, \"escenas\": [{\"rotulo\": \"TÍTULO CORTO\", \"narracion\": \"...\", \"escenario\": \"ciudad_neon\", \"elementos\": [{\"tipo\": \"personaje\", \"personaje\": \"hacker\", \"x\": 360, \"y\": 1080, \"escala\": 1, \"pose\": \"pie\", \"expresion\": \"contento\"}]}]}\nREGLAS: cada narración cuenta algo nuevo y concreto del tema, en frases completas (de 6 a 10 segundos al leerse). Lienzo 720x1280: personajes con y=1080 y x entre 120 y 600. Poses: pie, saludando, senalando, sentado, caminando (con \"camina\": {\"de_x\": 120, \"a_x\": 600}). Expresiones: contento, preocupado, sorprendido, pensando.\nCada escena puede llevar \"efecto3d\": \"anaglifo\" (fantasmas rojo y cian, efecto 3D con lentes), \"pulso3d\" (los elementos laten en profundidad), \"glitch\" (destellos estereoscópicos) o ir sin el campo (parallax suave). Úsalo en algunas escenas, no en todas.\nESCENARIOS: ciudad_neon, calle_neon, cuarto_neon, taller_neon, espacio_neon, bosque_neon, mercado_neon.\nPERSONAJES: hacker, androide, piloto_c, detective_c, robot_c, ninja_c, cientifica_c, dj_c.\nOBJETOS neón: {\"tipo\": \"objeto\", \"nombre\": \"dron\", \"x\": 360, \"y\": 500, \"escala\": 1} — nombres: dron, chip, holograma, moto, corazon_neon, rayo, planeta_c, cohete_c, gafas_vr, llave_neon, satelite_c, celular_c.\nUsa de 4 a 7 escenas. Sin emojis en los textos.";
+function instruccionEscenas(dur){
+  if (dur >= 180) return "Usa 22 escenas (la duración elegida es 3 minutos).";
+  if (dur >= 120) return "Usa 15 escenas (la duración elegida es 2 minutos).";
+  return "Usa 7 u 8 escenas (la duración elegida es 1 minuto).";
+}
 function construirPrompt(){
   const tema = $("tema").value.trim();
   const contenido = $("contenido").value.trim();
@@ -5138,9 +5151,9 @@ function construirPrompt(){
     "\nContenido del usuario (instrucción breve: desarróllala con tu conocimiento):\n" + contenido +
     "\nDuración objetivo: " + dur + " segundos\n";
   const estiloSel = promptEstiloAuto ? "auto" : estilo;
-  if (estiloSel === "palitos") return base + PROMPT_PALITOS;
-  if (estiloSel === "letras") return base + PROMPT_LETRAS;
-  if (estiloSel === "cyberpunk") return base + PROMPT_CYBER;
+  if (estiloSel === "palitos") return base + PROMPT_PALITOS.replace("Usa de 4 a 7 escenas.", instruccionEscenas(dur));
+  if (estiloSel === "letras") return base + PROMPT_LETRAS.replace("Usa de 4 a 7 escenas.", instruccionEscenas(dur));
+  if (estiloSel === "cyberpunk") return base + PROMPT_CYBER.replace("Usa de 4 a 7 escenas.", instruccionEscenas(dur));
   const estiloTxt = promptEstiloAuto
     ? "Automático: elige tú el tema visual que mejor le quede dentro del estilo aprendiz, entre aprendiz, piratas, superheroes, dinosaurios, magia, mexico, navidad, espacio, egipto, oeste, oceano o medieval, y ponlo en el campo \"estilo\" del JSON"
     : estilo;
@@ -5162,7 +5175,7 @@ async function llamarGroq(prompt, modelo){
       r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: "Bearer " + clave },
-        body: JSON.stringify({ model: modelo, messages: [{ role: "user", content: prompt }], temperature: 0.7, max_tokens: 2000, reasoning_effort: "low" })
+        body: JSON.stringify({ model: modelo, messages: [{ role: "user", content: prompt }], temperature: 0.7, max_tokens: (function(){ const md = prompt.match(/Duración objetivo: (\d+) segundos/); const ds = md ? parseInt(md[1], 10) : 60; return ds >= 180 ? 6000 : ds >= 120 ? 4000 : 2000; })(), reasoning_effort: "low" })
       });
     } catch (eRed){
       if (intento < 2){ await new Promise(res => setTimeout(res, 4000 * (intento + 1))); continue; }
@@ -5197,8 +5210,11 @@ function comprimirPromptParaGroq(p){
   if (iRetro > 0 && iReglas > iRetro){
     p = p.slice(0, iRetro) + "OTROS ESTILOS (alebrigma, snes, nes, piratas, superheroes, dinosaurios, magia, mexico): usan el mismo esquema de escenas del estilo aprendiz (rotulo, narracion, escenario y elementos), cada uno con sus escenarios, personajes y objetos propios del catálogo.\n\n" + p.slice(iReglas);
   }
-  // Reglas: la tabla de escenas por duración se reduce a 1 minuto.
-  p = p.replace(/- El número de escenas depende de la duración pedida:[^\n]*\n[^\n]*\n/, "- El video dura 1 minuto: usa 7 u 8 escenas.\n");
+  // Reglas: la tabla de escenas se reduce a la duración elegida.
+  const mDur = p.match(/Duración objetivo: (\d+) segundos/);
+  const durObj = mDur ? parseInt(mDur[1], 10) : 60;
+  const txtEsc = durObj >= 180 ? "- El video dura 3 minutos: usa 22 escenas.\n" : durObj >= 120 ? "- El video dura 2 minutos: usa 15 escenas.\n" : "- El video dura 1 minuto: usa 7 u 8 escenas.\n";
+  p = p.replace(/- El número de escenas depende de la duración pedida:[^\n]*\n[^\n]*\n/, txtEsc);
   // Desde el catálogo: solo los nombres exactos, sin descripciones.
   const iCat = p.indexOf("CATÁLOGO DE RECURSOS DISPONIBLES");
   if (iCat > 0){
@@ -5330,7 +5346,7 @@ async function crearVideoRapido(){
   }
   // El prompt es el tema y el contenido: se reutiliza el constructor existente.
   promptEstiloAuto = false; $("estilo").value = estiloRapidoSel;
-  $("duracion").value = "60";
+  $("duracion").value = $("duracion-rapido") ? $("duracion-rapido").value : "60";
   $("tema").value = prompt;
   $("contenido").value = prompt;
   vozElegida = "auto";
